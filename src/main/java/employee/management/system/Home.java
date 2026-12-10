@@ -1,71 +1,99 @@
 package employee.management.system;
 
-import javax.swing.*;
-import java.awt.*;
-import java.awt.event.*;
+import java.awt.EventQueue;
+import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
-public class Home extends JFrame implements ActionListener{
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.SwingConstants;
 
-    JButton view, add, update, remove;
-    
-    Home() {
-        
+public class Home extends JFrame implements ActionListener {
+
+    private static final int WINDOW_WIDTH = 1120;
+    private static final int WINDOW_HEIGHT = 630;
+
+    private final JButton addButton;
+    private final JButton viewButton;
+    private final JButton updateButton;
+    private final JButton removeButton;
+
+    public Home() {
+        super("Employee Management System");
+
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setSize(WINDOW_WIDTH, WINDOW_HEIGHT);
+        setLocationRelativeTo(null);
+        setResizable(false);
         setLayout(null);
-        
-        ImageIcon i1 = new ImageIcon(ClassLoader.getSystemResource("icons/home.jpg"));
-        Image i2 = i1.getImage().getScaledInstance(1120, 630, Image.SCALE_DEFAULT);
-        ImageIcon i3 = new ImageIcon(i2);
-        JLabel image = new JLabel(i3);
-        image.setBounds(0, 0, 1120, 630);
-        add(image);
-        
-        JLabel heading = new JLabel("Employee Management System");
-        heading.setBounds(620, 20, 400, 40);
-        heading.setFont(new Font("Raleway", Font.BOLD, 25));
-        image.add(heading);
-        
-        add = new JButton("Add Employee");
-        add.setBounds(650, 80, 150, 40);
-        add.addActionListener(this);
-        image.add(add);
-        
-        view = new JButton("View Employees");
-        view.setBounds(820, 80, 150, 40);
-        view.addActionListener(this);
-        image.add(view);
-        
-        update = new JButton("Update Employee");
-        update.setBounds(650, 140, 150, 40);
-        update.addActionListener(this);
-        image.add(update);
-        
-        remove = new JButton("Remove Employee");
-        remove.setBounds(820, 140, 150, 40);
-        remove.addActionListener(this);
-        image.add(remove);
-        
-        setSize(1120, 630);
-        setLocation(250, 100);
+
+        JLabel background = createBackground();
+        add(background);
+
+        JLabel heading = createHeading();
+        background.add(heading);
+
+        addButton = createButton("Add Employee", 650, 80);
+        viewButton = createButton("View Employees", 820, 80);
+        updateButton = createButton("Update Employee", 650, 140);
+        removeButton = createButton("Remove Employee", 820, 140);
+
+        background.add(addButton);
+        background.add(viewButton);
+        background.add(updateButton);
+        background.add(removeButton);
+
         setVisible(true);
     }
-    
-    public void actionPerformed(ActionEvent ae) {
-        if (ae.getSource() == add) {
-            setVisible(false);
+
+    private JLabel createBackground() {
+        ImageIcon originalIcon =
+                new ImageIcon(ClassLoader.getSystemResource("icons/home.jpg"));
+        Image scaledImage =
+                originalIcon.getImage().getScaledInstance(
+                        WINDOW_WIDTH,
+                        WINDOW_HEIGHT,
+                        Image.SCALE_SMOOTH);
+
+        JLabel background = new JLabel(new ImageIcon(scaledImage));
+        background.setBounds(0, 0, WINDOW_WIDTH, WINDOW_HEIGHT);
+        return background;
+    }
+
+    private JLabel createHeading() {
+        JLabel heading =
+                new JLabel("Employee Management System", SwingConstants.CENTER);
+        heading.setBounds(620, 20, 400, 40);
+        heading.setFont(new Font("Raleway", Font.BOLD, 25));
+        return heading;
+    }
+
+    private JButton createButton(String text, int x, int y) {
+        JButton button = new JButton(text);
+        button.setBounds(x, y, 150, 40);
+        button.addActionListener(this);
+        return button;
+    }
+
+    @Override
+    public void actionPerformed(ActionEvent event) {
+        setVisible(false);
+
+        if (event.getSource() == addButton) {
             new AddEmployee();
-        } else if (ae.getSource() == view) {
-            setVisible(false);
+        } else if (event.getSource() == viewButton
+                || event.getSource() == updateButton) {
             new ViewEmployee();
-        } else if (ae.getSource() == update) {
-            setVisible(false);
-            new ViewEmployee();
-        } else {
-            setVisible(false);
+        } else if (event.getSource() == removeButton) {
             new RemoveEmployee();
         }
     }
 
     public static void main(String[] args) {
-        new Home();
+        EventQueue.invokeLater(Home::new);
     }
 }
