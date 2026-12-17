@@ -17,11 +17,9 @@ public class Login extends JFrame implements ActionListener{
         JLabel lblusername = new JLabel("Username");
         lblusername.setBounds(40, 20, 100, 30);
         add(lblusername);
-        
         tfusername = new JTextField();
         tfusername.setBounds(150, 20, 150, 30);
         add(tfusername);
-        
         JLabel lblpassword = new JLabel("Password");
         lblpassword.setBounds(40, 70, 100, 30);
         add(lblpassword);
@@ -69,7 +67,8 @@ public class Login extends JFrame implements ActionListener{
             e.printStackTrace();
         }
     }
-    
+
+
     public static void main(String[] args) {
         new Login();
     }
