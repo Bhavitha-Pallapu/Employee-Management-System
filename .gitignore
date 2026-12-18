@@ -15,7 +15,7 @@ replay_pid*
 # Local configuration
 .env
 .env.*
-!.env.example
+
 
 # IDE metadata
 .idea/
